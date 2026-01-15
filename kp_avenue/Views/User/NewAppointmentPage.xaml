@@ -1,0 +1,262 @@
+﻿<Page x:Class="kp_avenue.Views.User.NewAppointmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Новая запись">
+
+    <Page.Resources>
+        <!-- Локальные ресурсы для страницы -->
+        <SolidColorBrush x:Key="BackgroundLightBrush" Color="#f8f9fa"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#dee2e6"/>
+        <SolidColorBrush x:Key="TextDarkBrush" Color="#343a40"/>
+        <SolidColorBrush x:Key="TextLightBrush" Color="#6c757d"/>
+        <SolidColorBrush x:Key="PrimaryMediumBrush" Color="#495057"/>
+        <SolidColorBrush x:Key="SuccessBrush" Color="#28a745"/>
+        <SolidColorBrush x:Key="InfoBrush" Color="#17a2b8"/>
+        <SolidColorBrush x:Key="TimeButtonBackground" Color="#e9ecef"/>
+        <SolidColorBrush x:Key="TimeButtonForeground" Color="#495057"/>
+        <SolidColorBrush x:Key="SelectedTimeButtonBackground" Color="#cfe2ff"/>
+        <SolidColorBrush x:Key="DisabledTimeButtonBackground" Color="#e9ecef"/>
+        <SolidColorBrush x:Key="DisabledTimeButtonForeground" Color="#adb5bd"/>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryMediumBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="SuccessButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="{StaticResource SuccessBrush}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="25,15"/>
+        </Style>
+
+        <Style x:Key="TimeButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="80"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Background" Value="{StaticResource TimeButtonBackground}"/>
+            <Setter Property="Foreground" Value="{StaticResource TimeButtonForeground}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#dde2e6"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SelectedTimeButtonStyle" TargetType="Button" BasedOn="{StaticResource TimeButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource SelectedTimeButtonBackground}"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="BorderBrush" Value="#0d6efd"/>
+        </Style>
+
+        <Style x:Key="DisabledTimeButtonStyle" TargetType="Button" BasedOn="{StaticResource TimeButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource DisabledTimeButtonBackground}"/>
+            <Setter Property="Foreground" Value="{StaticResource DisabledTimeButtonForeground}"/>
+            <Setter Property="Cursor" Value="No"/>
+            <Setter Property="IsEnabled" Value="False"/>
+        </Style>
+
+        <Style x:Key="ComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="DatePickerStyle" TargetType="DatePicker">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="TextBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="80"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        </Style>
+
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="{StaticResource BackgroundLightBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+            <StackPanel>
+
+                <!-- Заголовок -->
+                <TextBlock Text="Новая запись" 
+                           FontSize="22" 
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextDarkBrush}"
+                           Margin="0,0,0,20"/>
+
+                <!-- Форма записи -->
+                <Border Background="White" 
+                        CornerRadius="8"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        Padding="25">
+
+                    <StackPanel>
+                        <!-- Шаг 1: Выбор услуги -->
+                        <StackPanel Margin="0,0,0,25">
+                            <TextBlock Text="1. Выберите услугу" 
+                                       Style="{StaticResource SectionTitleStyle}"/>
+
+                            <ComboBox x:Name="cmbServices" 
+                                      Style="{StaticResource ComboBoxStyle}"
+                                      SelectionChanged="CmbServices_SelectionChanged"/>
+
+                            <TextBlock x:Name="txtServiceDescription" 
+                                       Text="Выберите услугу для просмотра описания"
+                                       Foreground="{StaticResource TextLightBrush}"
+                                       Margin="0,10,0,0"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <!-- Шаг 2: Выбор мастера -->
+                        <StackPanel Margin="0,0,0,25">
+                            <TextBlock Text="2. Выберите мастера" 
+                                       Style="{StaticResource SectionTitleStyle}"/>
+
+                            <ComboBox x:Name="cmbEmployees" 
+                                      Style="{StaticResource ComboBoxStyle}"
+                                      SelectionChanged="CmbEmployees_SelectionChanged"/>
+
+                            <TextBlock x:Name="txtEmployeeSpecialization" 
+                                       Text="Должность не выбрана"
+                                       Foreground="{StaticResource TextLightBrush}"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+
+                        <!-- Шаг 3: Выбор даты -->
+                        <StackPanel Margin="0,0,0,25">
+                            <TextBlock Text="3. Выберите дату" 
+                                       Style="{StaticResource SectionTitleStyle}"/>
+
+                            <DatePicker x:Name="dpAppointmentDate" 
+                                        Style="{StaticResource DatePickerStyle}"
+                                        SelectedDateChanged="DpAppointmentDate_SelectedDateChanged"/>
+
+                            <TextBlock Text="Недоступные времена будут отмечены серым цветом"
+                                       Foreground="{StaticResource TextLightBrush}"
+                                       FontSize="12"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+
+                        <!-- Шаг 4: Выбор времени -->
+                        <StackPanel Margin="0,0,0,25">
+                            <TextBlock Text="4. Выберите время" 
+                                       Style="{StaticResource SectionTitleStyle}"/>
+
+                            <Border BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="1"
+                                    Padding="10"
+                                    Background="{StaticResource BackgroundLightBrush}"
+                                    CornerRadius="4">
+                                <WrapPanel x:Name="timeButtonsPanel" 
+                                           Margin="5">
+                                    <!-- Временные слоты будут генерироваться динамически -->
+                                </WrapPanel>
+                            </Border>
+
+                            <TextBlock x:Name="txtSelectedTime" 
+                                       Text="Выберите время"
+                                       Foreground="{StaticResource TextLightBrush}"
+                                       Margin="0,10,0,0"
+                                       FontWeight="Medium"/>
+                        </StackPanel>
+
+                        <!-- Шаг 5: Комментарий -->
+                        <StackPanel Margin="0,0,0,25">
+                            <TextBlock Text="5. Комментарий (необязательно)" 
+                                       Style="{StaticResource SectionTitleStyle}"/>
+
+                            <TextBox x:Name="txtComment" 
+                                     Style="{StaticResource TextBoxStyle}"
+                                     Text=""/>
+                        </StackPanel>
+
+                        <!-- Шаг 6: Итог и кнопка -->
+                        <Border Background="{StaticResource BackgroundLightBrush}"
+                                CornerRadius="6"
+                                BorderBrush="{StaticResource BorderBrush}"
+                                BorderThickness="1"
+                                Padding="20">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Итоговая информация -->
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Итог" 
+                                               FontSize="16" 
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextDarkBrush}"
+                                               Margin="0,0,0,10"/>
+
+                                    <StackPanel>
+                                        <TextBlock>
+                                            <Run Text="Услуга: "/>
+                                            <Run x:Name="runServiceName" Text="Не выбрана" FontWeight="Medium"/>
+                                        </TextBlock>
+                                        <TextBlock>
+                                            <Run Text="Мастер: "/>
+                                            <Run x:Name="runEmployeeName" Text="Не выбран" FontWeight="Medium"/>
+                                        </TextBlock>
+                                        <TextBlock>
+                                            <Run Text="Дата и время: "/>
+                                            <Run x:Name="runDateTime" Text="Не выбрано" FontWeight="Medium"/>
+                                        </TextBlock>
+                                        <TextBlock Margin="0,10,0,0">
+                                            <Run Text="Стоимость: "/>
+                                            <Run x:Name="runPrice" Text="0" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}"/>
+                                            <Run Text=" руб."/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Кнопка записи -->
+                                <Button Grid.Column="1" 
+                                        x:Name="btnCreateAppointment"
+                                        Content="Записаться" 
+                                        Style="{StaticResource SuccessButton}"
+                                        Click="BtnCreateAppointment_Click"
+                                        VerticalAlignment="Center"
+                                        Margin="20,0,0,0"
+                                        MinWidth="150"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

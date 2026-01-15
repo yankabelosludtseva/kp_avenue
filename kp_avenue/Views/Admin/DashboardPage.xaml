@@ -1,0 +1,194 @@
+﻿<Page x:Class="kp_avenue.Views.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Статистика">
+
+    <Page.Resources>
+        <!-- Локальные ресурсы для страницы -->
+        <SolidColorBrush x:Key="BorderBrush" Color="#dee2e6"/>
+        <SolidColorBrush x:Key="TextLightBrush" Color="#6c757d"/>
+        <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#343a40"/>
+        <SolidColorBrush x:Key="SuccessBrush" Color="#28a745"/>
+        <SolidColorBrush x:Key="WarningBrush" Color="#ffc107"/>
+        <SolidColorBrush x:Key="TextDarkBrush" Color="#343a40"/>
+        <SolidColorBrush x:Key="PrimaryMediumBrush" Color="#495057"/>
+
+        <Style x:Key="DataGridHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource PrimaryMediumBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10,0"/>
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="15" Background="#f8f9fa">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Карточки с показателями -->
+            <WrapPanel Grid.Row="0" Margin="0,0,0,20">
+                <!-- Карточка 1 -->
+                <Border Width="200" Height="120" 
+                        Background="White"
+                        CornerRadius="8"
+                        BorderBrush="#dee2e6"
+                        BorderThickness="1"
+                        Margin="0,0,15,15">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="Всего услуг" 
+                                   Foreground="#6c757d"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="txtTotalServices" 
+                                   Text="0" 
+                                   FontSize="28" 
+                                   FontWeight="Bold"
+                                   Foreground="#343a40"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Карточка 2 -->
+                <Border Width="200" Height="120" 
+                        Background="White"
+                        CornerRadius="8"
+                        BorderBrush="#dee2e6"
+                        BorderThickness="1"
+                        Margin="0,0,15,15">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="Активные записи" 
+                                   Foreground="#6c757d"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="txtActiveAppointments" 
+                                   Text="0" 
+                                   FontSize="28" 
+                                   FontWeight="Bold"
+                                   Foreground="#28a745"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Карточка 3 -->
+                <Border Width="200" Height="120" 
+                        Background="White"
+                        CornerRadius="8"
+                        BorderBrush="#dee2e6"
+                        BorderThickness="1"
+                        Margin="0,0,15,15">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="Всего клиентов" 
+                                   Foreground="#6c757d"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="txtTotalClients" 
+                                   Text="0" 
+                                   FontSize="28" 
+                                   FontWeight="Bold"
+                                   Foreground="#ffc107"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Карточка 4 -->
+                <Border Width="200" Height="120" 
+                        Background="White"
+                        CornerRadius="8"
+                        BorderBrush="#dee2e6"
+                        BorderThickness="1"
+                        Margin="0,0,0,15">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="Выручка (мес)" 
+                                   Foreground="#6c757d"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="txtMonthlyRevenue" 
+                                   Text="0 руб." 
+                                   FontSize="24" 
+                                   FontWeight="Bold"
+                                   Foreground="#343a40"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <!-- Последние записи -->
+            <Border Grid.Row="1" 
+                    Background="White"
+                    CornerRadius="8"
+                    BorderBrush="#dee2e6"
+                    BorderThickness="1">
+                <StackPanel Margin="20">
+                    <TextBlock Text="Последние записи" 
+                               FontSize="16" 
+                               FontWeight="SemiBold"
+                               Foreground="#343a40"
+                               Margin="0,0,0,15"/>
+
+                    <DataGrid x:Name="dgRecentAppointments" 
+                              Margin="0"
+                              Background="White"
+                              BorderBrush="#dee2e6"
+                              BorderThickness="1"
+                              RowBackground="White"
+                              AlternatingRowBackground="#fafbfc"
+                              GridLinesVisibility="None"
+                              HeadersVisibility="Column"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              SelectionMode="Single"
+                              SelectionUnit="FullRow"
+                              FontSize="13"
+                              Height="200"
+                              ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Дата и время" 
+                        Binding="{Binding ДатаВремя}"
+                        Width="150"/>
+                            <DataGridTextColumn Header="Клиент" 
+                        Binding="{Binding Клиент}"
+                        Width="200"/>
+                            <DataGridTextColumn Header="Услуга" 
+                        Binding="{Binding Услуга}"
+                        Width="200"/>
+                            <DataGridTextColumn Header="Сотрудник" 
+                        Binding="{Binding Сотрудник}"
+                        Width="150"/>
+                            <DataGridTextColumn Header="Статус" 
+                        Binding="{Binding Статус}"
+                        Width="100">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                                        <Setter Property="Padding" Value="5,2"/>
+                                        <Setter Property="FontWeight" Value="Medium"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="Text" Value="Запланирована">
+                                                <Setter Property="Background" Value="#ffc107"/>
+                                            </Trigger>
+                                            <Trigger Property="Text" Value="Сегодня">
+                                                <Setter Property="Background" Value="#20c997"/>
+                                            </Trigger>
+                                            <Trigger Property="Text" Value="Выполнена">
+                                                <Setter Property="Background" Value="#28a745"/>
+                                            </Trigger>
+                                            <Trigger Property="Text" Value="Отменена">
+                                                <Setter Property="Background" Value="#dc3545"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>
